@@ -2,11 +2,13 @@ import "./Main.css";
 import React from "react";
 import ClaudeRecipe from "../ClaudeRecipe/claudeRecipe";
 import IngredientList from "../ingredientList/IngredientList";
-import { getRecipeFromMistral } from "../../utils/ai";
+import { getRecipeFromAI } from "../../utils/ai";
 
 export default function Main() {
   const [ingredients, setIngredients] = React.useState([]);
   const [recipe, setRecipe] = React.useState("");
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [error, setError] = React.useState("");
   const ingredientsRef = React.useRef(null);
 
   // console.log("ingredientsRef:", ingredientsRef);
@@ -18,8 +20,18 @@ export default function Main() {
   }, [recipe]);
 
   async function getRecipe() {
-    const recipeMarkdown = await getRecipeFromMistral(ingredients);
-    setRecipe(recipeMarkdown);
+    setIsLoading(true);
+    setError("");
+    setRecipe("");
+
+    try {
+      const recipeMarkdown = await getRecipeFromAI(ingredients);
+      setRecipe(recipeMarkdown);
+    } catch {
+      setError("Unable to generate a recipe. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   function addIngredient(formData) {
@@ -49,6 +61,8 @@ export default function Main() {
             ingredientsRef={ingredientsRef}
             ingredients={ingredients}
             getRecipe={getRecipe}
+            isLoading={isLoading}
+            error={error}
           />
         )}
 

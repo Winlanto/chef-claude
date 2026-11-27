@@ -2,6 +2,8 @@ export default function IngredientList({
   ingredients,
   getRecipe,
   ingredientsRef,
+  isLoading,
+  error,
 }) {
   const ingredientListItems = ingredients.map((ingredient) => (
     <li key={ingredient} className="ingredient">
@@ -27,10 +29,16 @@ export default function IngredientList({
             className="get-recipe-button"
             type="button"
             onClick={getRecipe}
+            disabled={isLoading}
           >
-            Generate recipe
+            {isLoading ? "Generating..." : "Generate recipe"}
           </button>
         </section>
+      )}
+      {error && (
+        <p className="recipe-error" role="alert" aria-live="assertive">
+          {error}
+        </p>
       )}
     </div>
   );

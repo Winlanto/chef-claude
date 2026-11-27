@@ -148,6 +148,16 @@ p, li, ul, ol, span {
   background-color: #e4854a;
 }
 
+.get-recipe-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.recipe-error {
+  color: #b42318;
+  margin-top: 12px;
+}
+
 @media (max-width: 480px) {
   .get-recipe-container {
     flex-direction: column;
