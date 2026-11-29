@@ -68,3 +68,7 @@ npm run build
 npm run lint
 npm run preview
 ```
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
